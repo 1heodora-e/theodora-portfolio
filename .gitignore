@@ -1,0 +1,5 @@
+# Source videos and old frame sheets are kept locally, not published
+assets/*.mp4
+assets/gaze-*
+assets/avatar-original.jpg
+archive/

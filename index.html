@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theodora Egbunike</title>
+<meta name="description" content="Theodora Egbunike's scrapbook: founder of Swift Haven, software engineer, storyteller and designer, between Lagos and Kigali.">
+<meta property="og:title" content="Theodora Egbunike">
+<meta property="og:description" content="Founder, builder and storyteller. Flip through my scrapbook.">
+<meta property="og:image" content="https://1heodora-e.github.io/theodora-portfolio/assets/avatar-portrait.jpg">
+<meta name="theme-color" content="#F6F6F2">
+<link rel="icon" href="assets/avatar-face.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: graph-paper board; a 12-column scrapbook grid per chapter (cover, six sides of Theodora, visitor wall), scraps packed densely with tape, tilt and torn edges */
+:root{
+  --bg:#F6F6F2;
+  --grid:rgba(70,110,180,.13);
+  --grid-major:rgba(70,110,180,.22);
+  --fg:#1E1A17;
+  --muted:#5F5750;
+  --paper:#FFFFFF;
+  --scrap-ink:#1E1A17;
+  --scrap-muted:#625952;
+  --kraft:#D8C29E;
+  --tape:rgba(246,236,205,.78);
+  --pink:#E2457F;
+  --yellow:#F8DE6A;
+  --green:#BFE0BB;
+  --blue:#C4DAF4;
+  --lilac:#DCCCF2;
+  --peach:#F8CDB0;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --mono:"DM Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1E24; --grid:rgba(160,190,240,.07); --grid-major:rgba(160,190,240,.13);
+    --fg:#EEEAE4; --muted:#ABA39A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1E24; --grid:rgba(160,190,240,.07); --grid-major:rgba(160,190,240,.13);
+  --fg:#EEEAE4; --muted:#ABA39A; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.small{font-size:.78rem}
+.hand{font-family:var(--hand);line-height:1.1;margin:0}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px dashed var(--grid-major)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.03em}
+.brand span{color:var(--pink)}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.top nav a{font:500 .82rem var(--mono);text-decoration:none;padding:5px 10px;border-radius:4px;white-space:nowrap}
+.top nav a:hover{background:var(--paper);color:var(--scrap-ink)}
+.top nav .nav-wall{background:var(--pink);color:#fff}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;grid-auto-flow:dense;align-items:start}
+.c-2{--s:2}.c-3{--s:3}.c-4{--s:4}.c-5{--s:5}.c-6{--s:6}.c-7{--s:7}.c-8{--s:8}.c-12{--s:12}
+.board > *{grid-column:span var(--s,4);min-width:0}
+
+/* scraps */
+.scrap{position:relative;color:var(--scrap-ink);background:var(--paper);padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 22px -12px rgba(30,20,10,.35);transition:transform .25s ease}
+.scrap:not(.drag):hover{transform:rotate(0deg) translateY(-3px) !important}
+.drag{cursor:grab;touch-action:none}
+.drag:active{cursor:grabbing}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.tilt-l{transform:rotate(-2deg)}
+.tilt-l2{transform:rotate(-1deg)}
+.tilt-r{transform:rotate(1.8deg)}
+.tilt-r2{transform:rotate(3deg)}
+.tape::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;background:var(--tape);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:1px dashed rgba(0,0,0,.06);border-right:1px dashed rgba(0,0,0,.06)}
+.tape.corner::before{left:auto;right:-22px;top:6px;transform:rotate(38deg);margin:0;width:78px}
+.torn{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),96% 100%,92% calc(100% - 7px),87% 100%,83% calc(100% - 9px),78% 100%,73% calc(100% - 6px),68% 100%,63% calc(100% - 10px),58% 100%,53% calc(100% - 7px),48% 100%,43% calc(100% - 9px),38% 100%,33% calc(100% - 6px),28% 100%,23% calc(100% - 10px),18% 100%,13% calc(100% - 7px),8% 100%,4% calc(100% - 9px),0 100%);padding-bottom:30px}
+.kraft{background:var(--kraft)}
+.sticky{padding:18px 18px 22px}
+.yellow{background:var(--yellow)}.pink{background:#F7C3D6}.green{background:var(--green)}.blue{background:var(--blue)}.lilac{background:var(--lilac)}.peach{background:var(--peach)}
+.sticky .big{font-size:2rem;font-weight:700}
+.sticky .hand{font-size:1.45rem}
+.label{display:inline-block;font:500 .82rem var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--scrap-ink);color:var(--paper);padding:5px 10px;border-radius:2px;margin:0}
+
+.polaroid{padding:12px 12px 14px;margin:0}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:560/653;object-fit:cover;background:#EEE}
+.polaroid figcaption{font-family:var(--hand);font-size:1.4rem;margin-top:8px;line-height:1.1}
+.ph{aspect-ratio:4/5;border:2px dashed #CBBFB3;display:grid;place-items:center;text-align:center;padding:14px;color:var(--scrap-muted);font-size:.82rem;background:repeating-linear-gradient(-45deg,#FBF9F6 0 10px,#F3EFEA 10px 20px)}
+
+.card{background:var(--paper);background-image:linear-gradient(transparent 38px,rgba(226,69,127,.35) 38px 39px,transparent 39px),repeating-linear-gradient(transparent 0 23px,rgba(70,110,180,.16) 23px 24px);background-position:0 0,0 39px}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.card .role{font:500 .74rem var(--mono);color:var(--scrap-muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.card p{margin:0;font-size:.92rem;line-height:1.5}
+.card.todo{background:repeating-linear-gradient(-45deg,#FFFFFF 0 10px,#F6F2EC 10px 20px);outline:2px dashed #CBBFB3;outline-offset:-8px;box-shadow:none}
+.card.todo h3::after{content:" (add yours)";font:500 .7rem var(--mono);color:var(--pink);text-transform:uppercase;letter-spacing:.06em}
+
+.ticket{background:var(--paper);display:flex;flex-direction:column;gap:4px;border-left:2px dashed #CBBFB3;border-radius:6px}
+.route{display:flex;align-items:center;justify-content:space-between;font:800 1.6rem var(--display);margin:2px 0}
+.route span:nth-child(2){font-size:1.1rem;color:var(--pink)}
+.stamp{width:124px;height:124px;border-radius:50%;border:2.5px dashed currentColor;display:grid;place-items:center;padding:0;color:var(--pink);background:transparent;box-shadow:none;transform:rotate(-12deg);justify-self:center;align-self:center}
+.stamp .ring{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);animation:spin 18s linear infinite}
+.stamp .ring text{font:500 9px var(--mono);fill:currentColor;text-transform:uppercase}
+.stamp .ico svg{width:34px;height:34px;display:block}
+
+/* sticker peel: the bottom-right corner lifts on hover */
+.peel::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;background:linear-gradient(315deg,var(--bg) 0 50%,#E6DFD4 50%,#FFFFFF 85%);box-shadow:-4px -4px 8px rgba(30,20,10,.14);border-top-left-radius:6px;transition:width .28s ease,height .28s ease;pointer-events:none;z-index:2}
+.peel:hover::after{width:44px;height:44px}
+
+/* circular text badge on the cover polaroid */
+.cbadge{position:absolute;width:122px;height:122px;left:-38px;bottom:-34px;pointer-events:none;z-index:3}
+.cbadge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.cbadge text{font:500 9.5px var(--mono);fill:var(--scrap-ink);text-transform:uppercase}
+@media (max-width:540px){.cbadge{left:auto;right:-8px;bottom:-26px;width:98px;height:98px}}
+.cbadge .core{position:absolute;inset:25%;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:800 1.6rem var(--display);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.cbadge::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--yellow);box-shadow:0 8px 16px -6px rgba(30,20,10,.35)}
+
+/* split text: cut-out letters */
+.word{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+
+/* click spark canvas */
+.sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* cover */
+.cover{padding-block:42px 20px}
+.title-scrap h1{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8.5vw,6.6rem);line-height:.86;letter-spacing:-.05em;margin:10px 0 18px;text-wrap:balance}
+.title-scrap h1 span{color:var(--pink)}
+.lede{font-size:1.12rem;margin:0 0 10px;max-width:46ch}
+
+/* chapters */
+.chapter{padding-block:64px 8px}
+.chapter-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:28px;border-bottom:2px solid var(--fg);padding-bottom:12px}
+.tab{display:inline-flex;align-items:center;gap:8px;font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:7px 12px 6px;background:var(--tab);color:#fff;border-radius:6px 6px 0 0;margin-bottom:-12px}
+.tab svg{width:18px;height:18px}
+.chapter-head h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em;line-height:1;margin:0;text-wrap:balance}
+.chapter-head .hand{font-size:1.6rem;color:var(--pink);margin-left:auto}
+
+/* wall */
+.wall{padding-block:72px 24px}
+.notebook{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,rgba(70,110,180,.18) 31px 32px);border-left:28px solid var(--pink);padding:22px 22px 24px}
+.notebook label{display:block;font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--scrap-muted);margin:0 0 4px}
+.notebook input,.notebook textarea{width:100%;font:1.5rem/1.25 var(--hand);color:var(--scrap-ink);background:transparent;border:0;border-bottom:1.5px solid #CFC5BA;padding:4px 2px;margin-bottom:16px;resize:vertical}
+.notebook input:focus,.notebook textarea:focus{outline:none;border-bottom-color:var(--pink)}
+.swatches{display:flex;gap:10px;margin:2px 0 18px}
+.swatches button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.swatches button[aria-checked="true"]{border-color:var(--scrap-ink);transform:scale(1.12)}
+.swatches [data-c="yellow"]{background:var(--yellow)}.swatches [data-c="pink"]{background:#F7C3D6}.swatches [data-c="green"]{background:var(--green)}.swatches [data-c="blue"]{background:var(--blue)}
+.pin-btn{font:700 .95rem var(--body);background:var(--scrap-ink);color:var(--paper);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+.notes{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px}
+.note{position:relative;color:var(--scrap-ink);padding:22px 16px 16px;min-height:150px;box-shadow:0 10px 18px -10px rgba(30,20,10,.4)}
+.note::before{content:"";position:absolute;top:8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pink);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.note p{font:1.45rem/1.1 var(--hand);margin:0 0 10px}
+.note span{font:500 .72rem var(--mono);color:var(--scrap-muted)}
+.note:nth-child(4n+1){transform:rotate(-2.5deg)}.note:nth-child(4n+2){transform:rotate(1.5deg)}.note:nth-child(4n+3){transform:rotate(-.6deg)}.note:nth-child(4n){transform:rotate(2.2deg)}
+.note.fresh{animation:pin .5s ease}
+@keyframes pin{from{transform:translateY(-14px) scale(1.05);opacity:0}}
+
+/* about: little things + passport */
+.facts{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 33px,rgba(70,110,180,.18) 33px 34px);border-left:2px solid rgba(226,69,127,.5);padding:20px 22px 26px 30px}
+.facts h3{font:700 1.9rem var(--hand);margin:0 0 6px;line-height:1}
+.facts ul{margin:0;padding:0;list-style:none}
+.facts li{font:1.45rem/34px var(--hand);padding-left:26px;position:relative}
+.facts li::before{content:"✶";position:absolute;left:0;color:var(--pink);font-size:1rem}
+.facts li.todo{color:var(--scrap-muted)}
+.facts li.todo::after{content:" (add yours)";font:500 .68rem var(--mono);color:var(--pink);text-transform:uppercase;letter-spacing:.06em}
+.passport{background:#2B3A55;color:#F1E9D8;padding:20px}
+.passport h3{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;color:#D9C79F}
+.stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pstamp{border:2.5px solid currentColor;border-radius:10px;padding:10px 8px;text-align:center;font:500 .7rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.pstamp b{display:block;font:800 1.25rem var(--display);letter-spacing:-.01em;text-transform:none}
+.pstamp:nth-child(1){color:#9FD39A;transform:rotate(-6deg)}
+.pstamp:nth-child(2){color:#F3A0C0;transform:rotate(4deg);border-radius:50%}
+.pstamp.todo{color:#8D97AB;border-style:dashed;transform:rotate(-2deg)}
+
+/* path so far */
+.path{display:flex;gap:46px;overflow-x:auto;padding:26px 6px 30px;scroll-snap-type:x proximity;position:relative}
+.path::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--muted);opacity:.5;min-width:100%}
+.stop{flex:0 0 220px;scroll-snap-align:start;position:relative;z-index:1}
+.stop:nth-child(odd){transform:rotate(-1.6deg)}
+.stop:nth-child(even){transform:rotate(1.4deg) translateY(10px)}
+.stop .yr{font:500 .78rem var(--mono);color:var(--pink);letter-spacing:.08em;margin:0 0 6px}
+.stop h3{font:800 1.08rem/1.2 var(--display);margin:0 0 4px}
+.stop p{margin:0;font-size:.88rem;color:var(--scrap-muted)}
+.stop .kind{display:inline-block;margin-top:10px;font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;padding:2px 6px;border-radius:3px;color:var(--scrap-muted)}
+.hint-row{font:500 .75rem var(--mono);color:var(--muted);margin:0}
+
+/* shelf */
+.books{display:flex;align-items:flex-end;gap:8px;height:230px;padding:0 10px;border-bottom:10px solid #8A6A48;background:transparent;box-shadow:none}
+.spine{writing-mode:vertical-rl;transform:rotate(180deg);font:700 .9rem var(--display);padding:12px 8px;border-radius:3px 3px 0 0;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:inset -4px 0 0 rgba(0,0,0,.15)}
+.spine.todo{background:repeating-linear-gradient(-45deg,#FFFFFF 0 8px,#F1ECE5 8px 16px)!important;color:var(--scrap-muted);outline:2px dashed #CBBFB3;outline-offset:-4px;box-shadow:none;font:500 .72rem var(--mono)}
+.spine.lean{transform:rotate(172deg);transform-origin:bottom left;margin-left:14px}
+.shelf-cap{font:1.4rem var(--hand);margin:10px 0 0;color:var(--fg)}
+.cassette{background:#2A2A2E;color:#F4EFE6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cassette .lab{background:#F4EFE6;color:var(--scrap-ink);border-radius:6px;padding:8px 12px;font:1.35rem var(--hand)}
+.reels{display:flex;justify-content:center;gap:56px;padding:6px 0}
+.reels span{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#2A2A2E 0 9px,#D9D2C6 10px 13px,#5B5650 14px 100%);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cassette p{margin:0;font:500 .74rem var(--mono);color:#BDB6AA}
+
+/* contact */
+.contact{padding-block:64px 80px}
+.envelope{background:var(--kraft);padding:clamp(22px,5vw,48px);background-image:linear-gradient(160deg,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%),linear-gradient(20deg,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%)}
+.envelope h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em;line-height:1;margin:0 0 18px;text-wrap:balance}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mail code{font:500 clamp(1rem,2.4vw,1.3rem) var(--mono);background:var(--paper);padding:8px 12px;user-select:all;word-break:break-all}
+.mail button,.links a{font:500 .9rem var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--scrap-ink);background:transparent;color:var(--scrap-ink);cursor:pointer;text-decoration:none}
+.mail button:hover,.links a:hover{background:var(--scrap-ink);color:var(--paper)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.foot{font:500 .75rem var(--mono);color:var(--muted);margin-top:22px}
+
+/* cursor buddy */
+.buddy{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .2s}
+.buddy img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25);display:block;max-width:none}
+.buddy-icon{position:absolute;left:28px;top:26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--b,#1E1A17);color:#fff;border:2px solid #fff;transition:background .2s}
+.buddy-icon svg{width:14px;height:14px}
+.buddy-tag{font:500 .72rem var(--mono);background:var(--b,#1E1A17);color:#fff;padding:4px 9px;border-radius:999px;white-space:nowrap;margin-left:12px;transition:background .2s}
+.buddy.pop img{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.18) rotate(-8deg)}}
+@media (hover:hover) and (pointer:fine){ body.has-buddy .buddy{opacity:1} }
+
+/* responsive */
+@media (max-width:860px){
+  .board{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+  .c-2,.c-3,.c-4{--s:3}
+  .c-5,.c-6,.c-7,.c-8,.c-12{--s:6}
+  .chapter-head .hand{margin-left:0;width:100%}
+}
+@media (max-width:540px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  .board > *{grid-column:1 / -1}
+  .tilt-l,.tilt-r,.tilt-r2{transform:rotate(-.8deg)}
+  .stamp{justify-self:start}
+}
+@media (prefers-reduced-motion: reduce){
+  .scrap,.buddy img{transition:none;animation:none}
+  .note.fresh{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">theodora<span>.</span></a>
+    <nav aria-label="Chapters" id="nav"></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap board cover" aria-labelledby="cover-title" data-side="home">
+    <div class="scrap torn title-scrap c-7">
+      <p class="mono small">portfolio · scrapbook · 2026</p>
+      <h1 id="cover-title">Theodora <span>Egbunike</span></h1>
+      <p class="label">founder · builder · storyteller</p>
+    </div>
+    <figure class="scrap polaroid tape peel c-5 tilt-r">
+      <img src="assets/avatar-portrait.jpg" alt="Cartoon portrait of Theodora in a brown blazer and gold necklace" width="560" height="653">
+      <figcaption>that's me, in cartoon form</figcaption>
+      <div class="cbadge" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="ring-cover" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+          <text><textPath href="#ring-cover" textLength="230" lengthAdjust="spacing">founder · builder · storyteller · designer · </textPath></text></svg>
+        <span class="core">T</span>
+      </div>
+    </figure>
+    <div class="scrap sticky yellow peel c-4 tilt-l">
+      <p class="hand big">Who am I if I don't do?</p>
+      <p class="hand">still figuring it out, one project at a time</p>
+    </div>
+    <div class="scrap paper tape corner c-5">
+      <p class="lede">Welcome to my scrapbook. It's where I keep the things I'm building, the causes I care about and the bits of life in between. Grab a seat and flip through. Like me, it's a work in progress.</p>
+      <p class="mono small">Hover a page and my cursor changes outfits. Drag the scraps on this page around.</p>
+    </div>
+    <div class="scrap ticket peel c-3 tilt-r2" aria-label="Based between Lagos and Kigali">
+      <p class="mono small" style="margin:0">boarding pass · seat 1A</p>
+      <p class="route"><span>LOS</span><span aria-hidden="true">✈</span><span>KGL</span></p>
+      <p class="mono small" style="margin:0">Lagos ⇄ Kigali</p>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="about" data-side="home" aria-labelledby="h-about">
+    <div class="chapter-head">
+      <span class="tab" style="--tab:#E2457F">About</span>
+      <h2 id="h-about">Little things about me</h2>
+      <p class="hand">the stuff that doesn't fit on a CV</p>
+    </div>
+    <div class="board">
+      <div class="scrap facts tape c-7 tilt-l2">
+        <h3>Things you should know</h3>
+        <ul>
+          <li>I started Swift Haven because no girl should miss school over her period.</li>
+          <li>I study software engineering, and I still redesign everything twice.</li>
+          <li>I split my life between Lagos and Kigali.</li>
+          <li>My Instagram saved folder has 20+ collections, from books to grad school to hair.</li>
+          <li class="todo">A fun fact only your friends know</li>
+          <li class="todo">Something you're weirdly good at</li>
+        </ul>
+      </div>
+      <div class="scrap passport c-5 tilt-r">
+        <h3>Places on my passport</h3>
+        <div class="stamps">
+          <div class="pstamp"><b>Lagos</b>Nigeria · home</div>
+          <div class="pstamp"><b>Kigali</b>Rwanda · home</div>
+          <div class="pstamp todo"><b>Add a place</b>country · year</div>
+          <div class="pstamp todo"><b>Add a place</b>country · year</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="chapters"></div>
+
+  <section class="wrap chapter" id="path" data-side="home" aria-labelledby="h-path">
+    <div class="chapter-head">
+      <span class="tab" style="--tab:#2B3A55">The path</span>
+      <h2 id="h-path">The path so far</h2>
+      <p class="hand">scroll sideways →</p>
+    </div>
+    <div class="path" tabindex="0" aria-label="Timeline of roles">
+      <article class="scrap stop tape"><p class="yr">20__</p><h3>African Leadership University</h3><p>BSc Software Engineering</p><span class="kind">school</span></article>
+      <article class="scrap stop"><p class="yr">Sept 2023</p><h3>Class Representative</h3><p>Software Engineering, ALU</p><span class="kind">leadership</span></article>
+      <article class="scrap stop tape"><p class="yr">20__</p><h3>Swift Haven</h3><p>Founder &amp; CEO</p><span class="kind">founder</span></article>
+      <article class="scrap stop"><p class="yr">20__</p><h3>TEDxALURwanda</h3><p>Social media</p><span class="kind">content</span></article>
+      <article class="scrap stop tape"><p class="yr">2025</p><h3>ALU Women's Month</h3><p>Coordinator</p><span class="kind">leadership</span></article>
+      <article class="scrap stop card todo"><p class="yr">next</p><h3>What's next</h3><p>Your next role or goal</p><span class="kind">soon</span></article>
+    </div>
+    <p class="hint-row">Years marked 20__ need filling in, and the order may need a shuffle.</p>
+  </section>
+
+  <section class="wrap chapter" id="shelf" data-side="home" aria-labelledby="h-shelf">
+    <div class="chapter-head">
+      <span class="tab" style="--tab:#8A6A48">Shelf</span>
+      <h2 id="h-shelf">On my shelf</h2>
+      <p class="hand">what I'm reading and playing</p>
+    </div>
+    <div class="board">
+      <div class="c-7">
+        <div class="scrap books" aria-label="Bookshelf with spaces for your current reads">
+          <span class="spine" style="background:#E2457F;height:190px;width:46px">Book I'm reading</span>
+          <span class="spine" style="background:#2E6FD8;height:170px;width:40px">Book I loved</span>
+          <span class="spine" style="background:#1F9D8B;height:200px;width:50px">Book I recommend</span>
+          <span class="spine todo" style="height:180px;width:44px">add a book</span>
+          <span class="spine todo" style="height:160px;width:40px">add a book</span>
+          <span class="spine lean" style="background:#E07A1F;height:150px;width:38px">Next up</span>
+        </div>
+        <p class="shelf-cap">Swap these spines for your real books.</p>
+      </div>
+      <div class="scrap cassette c-5 tilt-r">
+        <div class="lab">Theodora's on-repeat mix</div>
+        <div class="reels" aria-hidden="true"><span></span><span></span></div>
+        <p>Side A · add your Spotify playlist link here</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wall" id="wall" aria-labelledby="wall-title" data-side="wall">
+    <div class="chapter-head">
+      <span class="tab" style="--tab:#1E1A17">Visitor wall</span>
+      <h2 id="wall-title">Leave a note on my wall</h2>
+      <p class="hand">pick a colour, pin it up</p>
+    </div>
+    <div class="board">
+      <form class="scrap notebook c-5 tilt-l2" id="sign">
+        <label for="v-name">Your name</label>
+        <input id="v-name" name="name" maxlength="40" required autocomplete="name">
+        <label for="v-msg">Your note</label>
+        <textarea id="v-msg" name="msg" rows="3" maxlength="160" required></textarea>
+        <label id="v-color-label">Note colour</label>
+        <div class="swatches" role="radiogroup" aria-labelledby="v-color-label" id="swatches">
+          <button type="button" role="radio" aria-checked="true" data-c="yellow" aria-label="Yellow"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="pink" aria-label="Pink"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="green" aria-label="Green"></button>
+          <button type="button" role="radio" aria-checked="false" data-c="blue" aria-label="Blue"></button>
+        </div>
+        <button type="submit" class="pin-btn">Pin it to the wall</button>
+        <p class="mono small" id="sign-status" role="status" style="margin:12px 0 0"></p>
+      </form>
+      <ul class="notes c-7" id="notes" aria-label="Notes from visitors">
+        <li class="note yellow"><p>The Swift Haven story gave me chills. Keep going!</p><span>example note</span></li>
+        <li class="note pink"><p>Your cursor changing outfits is so cute.</p><span>example note</span></li>
+        <li class="note green"><p>Let's collab on a TEDx recap reel!</p><span>example note</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact" aria-labelledby="contact-title" data-side="home">
+    <div class="scrap envelope">
+      <h2 id="contact-title">Let's make something together.</h2>
+      <div class="mail">
+        <code id="email">egbuniketheodora@gmail.com</code>
+        <button type="button" id="copy">Copy email</button>
+      </div>
+      <div class="links">
+        <a href="https://www.instagram.com/theodoraegbunike/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://theodoraegbunike.com" target="_blank" rel="noopener">Current site</a>
+      </div>
+      <p class="foot">Scrapbook draft. Dashed scraps are where your photos and projects go. Notes you pin only show on your screen for now.</p>
+    </div>
+  </section>
+</main>
+
+<div class="buddy" id="buddy" aria-hidden="true">
+  <img src="assets/avatar-face.jpg" alt="">
+  <span class="buddy-icon" id="buddy-icon"></span>
+  <span class="buddy-tag" id="buddy-tag">hi, I'm Theodora</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var ICON = {
+    home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>',
+    founder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>',
+    builder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>',
+    healer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg>',
+    storyteller:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    style:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .8-2 2v1L3 18h18z"/></svg>',
+    designer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 5L9 20H4v-5z"/></svg>',
+    wall:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4"/></svg>'
+  };
+
+  var SIDES = [
+    {k:'founder', nav:'Founder', title:'The Founder', hand:'restoring dignity, one pad at a time', color:'#E2457F', cursor:'the founder',
+      photo:'Photo: you at a Swift Haven pad drive', cap:'Swift Haven, day one', note:'Every girl should stay in school, period.', noteColor:'pink', stamp:'women first',
+      items:[
+        {t:'Swift Haven', r:'Founder & CEO', d:'A social enterprise tackling period poverty so it never keeps a girl out of school.'},
+        {t:"ALU Women's Month 2025", r:'Coordinator', d:"Led African Leadership University's Women's Month programme."}
+      ]},
+    {k:'builder', nav:'Builder', title:'The Builder', hand:'ship it, then style it', color:'#2E6FD8', cursor:'the builder',
+      photo:'Photo: you coding, laptop stickers showing', cap:'late-night build', note:'Building tools for the people I care about.', noteColor:'blue', stamp:'software & AI',
+      items:[
+        {t:'Software Engineering, ALU', r:'Student · Class rep (Sept 2023)', d:'Studying software engineering at African Leadership University.'},
+        {t:'Your AI project', r:'Add a project', d:'One build you are proud of: what it does, a link, and one result.', todo:true}
+      ]},
+    {k:'healer', nav:'Health', title:'The Healer', hand:'care, but make it scale', color:'#1F9D8B', cursor:'the healer',
+      photo:'Photo: you at a health event or clinic', cap:'health is wealth', note:'Health is where tech should help first.', noteColor:'green', stamp:'health & care',
+      items:[
+        {t:'Your healthcare work', r:'Add a role or project', d:'Research, volunteering or a health-tech idea, and what changed because of it.', todo:true},
+        {t:'Health and AI', r:'Add an idea or project', d:'Where your healthcare interest meets your software skills.', todo:true}
+      ]},
+    {k:'storyteller', nav:'Storyteller', title:'The Storyteller', hand:'stories that move people', color:'#E07A1F', cursor:'the storyteller',
+      photo:'Photo: you behind the camera or on stage', cap:'on set', note:"If it doesn't make you feel something, re-edit it.", noteColor:'peach', stamp:'content & comms',
+      items:[
+        {t:'TEDxALURwanda', r:'Social media', d:'Content and video for the TEDx event at ALU Rwanda.'},
+        {t:'Center for a Re-imagined Africa', r:'Social media', d:'Content supporting African innovation and new ideas.'},
+        {t:'Bemour', r:'Social media', d:'Brand content and short-form video.'}
+      ]},
+    {k:'style', nav:'Style', title:'The Style Edit', hand:'dressed for the mission', color:'#8A4FD0', cursor:'the style edit',
+      photo:'Photo: your favourite look', cap:'outfit of the day', note:'Polished is a love language.', noteColor:'lilac', stamp:'fashion',
+      items:[
+        {t:'Your best looks', r:'Add 4 to 6 photos', d:'A small lookbook. Real photos of you, styled your way.', todo:true},
+        {t:'Fashion collab or styling work', r:'Add a project', d:'Any brand, shoot or event you styled or worked with.', todo:true}
+      ]},
+    {k:'designer', nav:'Design', title:'The Designer', hand:'pixels with purpose', color:'#1E1A17', cursor:'the designer',
+      photo:'Photo: a flat lay of your design work', cap:'work in progress', note:'A polished aesthetic is part of the message.', noteColor:'yellow', stamp:'graphic design',
+      items:[
+        {t:'Graphic design', r:'Add 3 to 6 pieces', d:'Carousels, flyers and brand kits, each with the client and the result.', todo:true},
+        {t:'Video editing', r:'Add your best reels', d:'Short-form edits with view counts or engagement.', todo:true}
+      ]}
+  ];
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var tilts = ['tilt-l','tilt-r','tilt-l2','tilt-r2'];
+
+  // Chapters: each one a page of the scrapbook with its own mix of scraps
+  document.getElementById('chapters').innerHTML = SIDES.map(function(s, n){
+    var flip = n % 2 === 1;
+    var cards = s.items.map(function(it, i){
+      return '<article class="scrap card peel '+(it.todo?'todo ':'')+tilts[(n+i)%4]+' c-4'+(i===0?' tape':'')+'">'
+        + '<h3>'+esc(it.t)+'</h3><p class="role">'+esc(it.r)+'</p><p>'+esc(it.d)+'</p></article>';
+    }).join('');
+    var polaroid = '<figure class="scrap polaroid tape peel '+(flip?'tilt-r':'tilt-l')+' c-4"><div class="ph">'+esc(s.photo)+'</div><figcaption>'+esc(s.cap)+'</figcaption></figure>';
+    var sticky = '<div class="scrap sticky peel '+s.noteColor+' '+(flip?'tilt-l':'tilt-r2')+' c-3"><p class="hand">'+esc(s.note)+'</p></div>';
+    var ringText = '';
+    while (ringText.length < 30) ringText += s.stamp + ' · ';
+    var stamp = '<div class="scrap stamp c-2" style="color:'+s.color+'" role="img" aria-label="'+esc(s.stamp)+' stamp">'
+      + '<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring-'+s.k+'" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>'
+      + '<text><textPath href="#ring-'+s.k+'" textLength="248" lengthAdjust="spacing">'+esc(ringText)+'</textPath></text></svg>'
+      + '<span class="ico" aria-hidden="true">'+ICON[s.k]+'</span></div>';
+    return '<section class="wrap chapter" id="'+s.k+'" data-side="'+s.k+'" aria-labelledby="h-'+s.k+'">'
+      + '<div class="chapter-head"><span class="tab" style="--tab:'+s.color+'">'+ICON[s.k]+esc(s.nav)+'</span>'
+      + '<h2 id="h-'+s.k+'">'+esc(s.title)+'</h2><p class="hand">'+esc(s.hand)+'</p></div>'
+      + '<div class="board">'+(flip ? cards + polaroid + sticky + stamp : polaroid + cards + stamp + sticky)+'</div>'
+      + '</section>';
+  }).join('');
+
+  document.getElementById('nav').innerHTML = '<a href="#about">About</a>' + SIDES.map(function(s){
+    return '<a href="#'+s.k+'">'+esc(s.nav)+'</a>';
+  }).join('') + '<a href="#path">Path</a><a href="#shelf">Shelf</a><a href="#wall" class="nav-wall">Leave a note</a>';
+
+  // Cursor buddy: changes icon, colour and label with the page under the pointer
+  var LOOK = {home:{c:'#E2457F', t:"hi, I'm Theodora"}, wall:{c:'#1E1A17', t:'leave me a note!'}};
+  SIDES.forEach(function(s){ LOOK[s.k] = {c:s.color, t:s.cursor}; });
+  var buddy = document.getElementById('buddy'), bIcon = document.getElementById('buddy-icon'), bTag = document.getElementById('buddy-tag');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mx = -100, my = -100, bx = -100, by = -100, current = '';
+  function setSide(k){
+    if (k === current || !LOOK[k]) return;
+    current = k;
+    buddy.style.setProperty('--b', LOOK[k].c);
+    bIcon.innerHTML = ICON[k];
+    bTag.textContent = LOOK[k].t;
+    buddy.classList.remove('pop'); void buddy.offsetWidth; buddy.classList.add('pop');
+  }
+  setSide('home');
+  window.addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    document.body.classList.add('has-buddy');
+    var el = document.elementFromPoint(mx, my);
+    var sec = el && el.closest('[data-side]');
+    setSide(sec ? sec.getAttribute('data-side') : 'home');
+  }, {passive:true});
+  document.documentElement.addEventListener('mouseleave', function(){ document.body.classList.remove('has-buddy'); });
+  (function follow(){
+    var k = reduce ? 1 : 0.2;
+    bx += (mx - bx) * k; by += (my - by) * k;
+    buddy.style.transform = 'translate('+(bx+14)+'px,'+(by+14)+'px)';
+    requestAnimationFrame(follow);
+  })();
+
+  // Visitor wall (notes stay on this screen in the draft)
+  var color = 'yellow';
+  var sw = Array.prototype.slice.call(document.querySelectorAll('#swatches button'));
+  sw.forEach(function(b){ b.addEventListener('click', function(){
+    color = b.dataset.c;
+    sw.forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+  }); });
+  var form = document.getElementById('sign');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.elements.name.value.trim(), msg = form.elements.msg.value.trim();
+    if (!name || !msg) return;
+    var li = document.createElement('li');
+    li.className = 'note fresh ' + color;
+    li.innerHTML = '<p>'+esc(msg)+'</p><span>'+esc(name)+' · just now</span>';
+    document.getElementById('notes').prepend(li);
+    form.reset();
+    document.getElementById('sign-status').textContent = 'Pinned. Thanks for stopping by!';
+  });
+
+  // Motion: smooth scroll (Lenis), scraps settling in as you scroll and draggable cover scraps (GSAP)
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && window.Lenis){
+    try {
+      var lenis = new Lenis({lerp:0.1});
+      (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var id = a.getAttribute('href'); var el = id.length > 1 && document.querySelector(id);
+          if (el){ e.preventDefault(); lenis.scrollTo(el, {offset:-60}); }
+        });
+      });
+    } catch(err){}
+  }
+  if (!calm && window.gsap){
+    if (window.ScrollTrigger){
+      gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll('.chapter .scrap, .wall .scrap, .note').forEach(function(el, i){
+        gsap.from(el, {y:36, rotation:(i % 2 ? 5 : -5), scale:0.96, duration:0.7, ease:'back.out(1.6)',
+          scrollTrigger:{trigger:el, start:'top 92%', once:true}});
+      });
+    }
+    if (window.Draggable && window.matchMedia('(pointer:fine)').matches){
+      gsap.registerPlugin(Draggable);
+      var stack = 20;
+      document.querySelectorAll('.cover .scrap').forEach(function(el){
+        el.classList.add('drag');
+        Draggable.create(el, {type:'x,y', zIndexBoost:false,
+          onPress:function(){ el.style.zIndex = ++stack; gsap.to(el, {scale:1.03, duration:0.15}); },
+          onRelease:function(){ gsap.to(el, {scale:1, duration:0.2}); }
+        });
+      });
+    }
+  }
+
+  // Split text: headings become cut-out letters that tumble in
+  function splitHeading(h){
+    if (h.dataset.split) return [];
+    h.dataset.split = '1';
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g,' ').trim());
+    var chars = [];
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if (c.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden','true');
+            part.split('').forEach(function(letter){
+              var s = document.createElement('span'); s.className = 'ch'; s.textContent = letter;
+              s.style.transform = 'rotate('+(Math.random()*6-3).toFixed(1)+'deg)';
+              w.appendChild(s); chars.push(s);
+            });
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1){ c.setAttribute('aria-hidden','true'); walk(c); }
+      });
+    })(h);
+    return chars;
+  }
+  var heads = [document.getElementById('cover-title')].concat(Array.prototype.slice.call(document.querySelectorAll('.chapter-head h2')));
+  heads.forEach(function(h){
+    var chars = splitHeading(h);
+    if (calm || !window.gsap || !chars.length) return;
+    var opts = {y:-46, rotation:function(){ return Math.random()*70-35; }, duration:0.65, ease:'back.out(2.2)', stagger:0.03};
+    if (h.id !== 'cover-title' && window.ScrollTrigger) opts.scrollTrigger = {trigger:h, start:'top 88%', once:true};
+    else opts.delay = 0.2;
+    gsap.from(chars, opts);
+  });
+
+  // Click spark: little bursts wherever you click
+  if (!calm){
+    var cv = document.createElement('canvas'); cv.className = 'sparks'; cv.setAttribute('aria-hidden','true');
+    document.body.appendChild(cv);
+    var cx2 = cv.getContext('2d'), sparks = [], running = false, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size(){ cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; }
+    size(); window.addEventListener('resize', size);
+    var SPARK_COLORS = ['#E2457F','#F8DE6A','#2E6FD8','#1F9D8B'];
+    window.addEventListener('pointerdown', function(e){
+      var col = SPARK_COLORS[Math.floor(Math.random()*SPARK_COLORS.length)], t = performance.now();
+      for (var i = 0; i < 9; i++) sparks.push({x:e.clientX, y:e.clientY, a:(i/9)*Math.PI*2 + Math.random()*.3, t:t, c:col});
+      if (!running){ running = true; requestAnimationFrame(drawSparks); }
+    }, {passive:true});
+    function drawSparks(now){
+      cx2.setTransform(dpr,0,0,dpr,0,0);
+      cx2.clearRect(0,0,innerWidth,innerHeight);
+      sparks = sparks.filter(function(s){ return now - s.t < 450; });
+      sparks.forEach(function(s){
+        var p = (now - s.t)/450, ease = 1 - Math.pow(1-p, 3);
+        var d1 = 8 + 30*ease, len = 12*(1-p);
+        cx2.strokeStyle = s.c; cx2.lineWidth = 2.4; cx2.lineCap = 'round';
+        cx2.beginPath();
+        cx2.moveTo(s.x + Math.cos(s.a)*d1, s.y + Math.sin(s.a)*d1);
+        cx2.lineTo(s.x + Math.cos(s.a)*(d1+len), s.y + Math.sin(s.a)*(d1+len));
+        cx2.stroke();
+      });
+      if (sparks.length) requestAnimationFrame(drawSparks); else { running = false; cx2.clearRect(0,0,innerWidth,innerHeight); }
+    }
+  }
+
+  // Copy email
+  document.getElementById('copy').addEventListener('click', function(){
+    var btn = this, el = document.getElementById('email');
+    function fallback(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press Ctrl+C'; }
+    try { navigator.clipboard.writeText(el.textContent).then(function(){ btn.textContent = 'Copied'; }, fallback); }
+    catch(err){ fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
